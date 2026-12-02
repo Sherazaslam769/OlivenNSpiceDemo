@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Olive n Spice — Authentic Flavors & Direct Ordering</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            olive: {
+              DEFAULT: '#2C3E2D',
+              dark: '#1E2B1F',
+              light: '#3E5640',
+              muted: '#E8ECE8'
+            },
+            saffron: {
+              DEFAULT: '#D49A3A',
+              light: '#F3E5C8',
+              dark: '#B57F24'
+            },
+            spice: {
+              DEFAULT: '#C05621',
+              light: '#FBECE4',
+              dark: '#9C4215'
+            },
+            cream: {
+              DEFAULT: '#FAF8F5',
+              dark: '#F0ECE4'
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom scrollbar & subtle utility styles */
+    body {
+      background-color: #FAF8F5;
+      color: #1F2920;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.45s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-saffron selection:text-white">
+
+  <!-- Demo Banner for Client Presentation -->
+  <div class="bg-olive-dark text-cream/90 text-xs sm:text-sm py-2 px-4 text-center border-b border-white/10">
+    <span class="inline-flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-saffron animate-pulse"></span>
+      <span>Interactive Website &amp; WhatsApp Ordering Demo — Prepared for <strong>Olive n Spice</strong></span>
+    </span>
+  </div>
+
+  <!-- 1. Sticky Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-olive/10 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <!-- Brand Logo -->
+      <a href="#" class="flex items-center gap-2.5 group">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-olive flex items-center justify-center text-saffron shadow-md group-hover:scale-105 transition-transform">
+          <!-- Custom Olive & Spice SVG Emblem -->
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 3c-4.5 1-8.5 5-9.5 9.5C6.5 17 9 20 12 20c4.5 0 8.5-4.5 8.5-10 0-3-1.5-5.5-3.5-7z" />
+            <path d="M3 21c3-3 6.5-6.5 11-11" />
+            <circle cx="14.5" cy="9.5" r="1.5" fill="currentColor" />
+          </svg>
+        </div>
+        <div>
+          <span class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-olive block leading-none">Olive <span class="text-spice italic">&amp;</span> Spice</span>
+          <span class="text-[10px] sm:text-xs uppercase tracking-widest text-olive/60 font-medium">Fine Dining &amp; Grill</span>
+        </div>
+      </a>
+
+      <!-- Desktop Links -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-olive/80">
+        <a href="#deals" class="hover:text-spice transition-colors">Today's Deals</a>
+        <a href="#menu" class="hover:text-spice transition-colors">Digital Menu</a>
+        <a href="#reserve" class="hover:text-spice transition-colors">Reserve Table</a>
+        <a href="#location" class="hover:text-spice transition-colors">Location &amp; Hours</a>
+      </nav>
+
+      <!-- Actions: Reserve & Live Cart Button -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <a href="#reserve" class="hidden sm:inline-flex items-center justify-center px-4 py-2.5 rounded-xl border border-olive/20 text-olive text-sm font-semibold hover:bg-olive hover:text-white transition-colors">
+          Book Table
+        </a>
+        <button id="openCartBtn" onclick="toggleCart(true)" class="relative inline-flex items-center gap-2 bg-olive hover:bg-olive-dark text-white px-4 py-2.5 rounded-xl text-sm font-semibold shadow-md hover:shadow-lg transition-all active:scale-95">
+          <svg class="w-5 h-5 text-saffron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <span>Order Cart</span>
+          <span id="navCartCount" class="ml-0.5 bg-spice text-white text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. Hero Section -->
+  <section class="relative overflow-hidden bg-olive text-cream">
+    <!-- Decorative Background Pattern -->
+    <div class="absolute inset-0 opacity-10 pointer-events-none">
+      <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="spiceGrid" width="60" height="60" patternUnits="userSpaceOnUse">
+            <circle cx="30" cy="30" r="1.5" fill="#D49A3A" />
+            <path d="M30 10 Q38 20 30 30 Q22 20 30 10 Z" fill="none" stroke="#D49A3A" stroke-width="0.8"/>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#spiceGrid)" />
+      </svg>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Left Copy -->
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-saffron/30 text-saffron text-xs sm:text-sm font-semibold tracking-wide">
+            <span>★</span>
+            <span>Zero Commission Direct Ordering • Freshly Prepared</span>
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight text-white">
+            Authentic Flavors, <br class="hidden sm:inline" />
+            <span class="text-saffron italic">Crafted with Passion</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-cream/85 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+            Experience the rich harmony of hand-ground aromatic spices, cold-pressed olive infusions, and charcoal-grilled perfection. Order directly via WhatsApp or reserve your family table in seconds.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
+            <a href="#menu" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-saffron hover:bg-saffron-dark text-olive-dark font-bold px-7 py-3.5 rounded-xl shadow-lg hover:shadow-xl transition-all text-base">
+              <span>Explore Menu &amp; Order</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </a>
+            <a href="#reserve" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold px-7 py-3.5 rounded-xl transition-all text-base">
+              <svg class="w-5 h-5 text-saffron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+              <span>Book a Table</span>
+            </a>
+          </div>
+
+          <!-- Quick Trust Highlights -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/15 max-w-lg mx-auto lg:mx-0">
+            <div>
+              <p class="font-serif text-2xl font-bold text-saffron">4.9 ★</p>
+              <p class="text-xs text-cream/70">1,200+ Happy Diners</p>
+            </div>
+            <div>
+              <p class="font-serif text-2xl font-bold text-saffron">35 Min</p>
+              <p class="text-xs text-cream/70">Hot Direct Delivery</p>
+            </div>
+            <div>
+              <p class="font-serif text-2xl font-bold text-saffron">100%</p>
+              <p class="text-xs text-cream/70">Fresh Halal Ingredients</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Visual Showcase Card (Illustrated Culinary Platter) -->
+        <div class="lg:col-span-5">
+          <div class="relative bg-olive-dark/90 border border-saffron/30 rounded-3xl p-6 sm:p-8 shadow-2xl">
+            <div class="absolute -top-4 -right-3 bg-spice text-white text-xs font-bold uppercase tracking-wider px-4 py-1.5 rounded-full shadow-lg">
+              Chef's Signature
+            </div>
+
+            <!-- Custom Culinary SVG Illustration -->
+            <div class="aspect-square max-w-[280px] mx-auto my-2 flex items-center justify-center relative">
+              <div class="absolute inset-0 rounded-full bg-gradient-to-tr from-saffron/20 via-spice/15 to-transparent blur-xl"></div>
+              <svg viewBox="0 0 240 240" class="w-full h-full drop-shadow-xl">
+                <!-- Wooden Serving Board -->
+                <circle cx="120" cy="120" r="102" fill="#3B2B20" stroke="#D49A3A" stroke-width="2" />
+                <circle cx="120" cy="120" r="90" fill="#FAF8F5" />
+                <circle cx="120" cy="120" r="82" fill="none" stroke="#E5DEC9" stroke-width="1.5" stroke-dasharray="4 4" />
+                <!-- Saffron Rice / Biryani Base -->
+                <ellipse cx="120" cy="128" rx="56" ry="44" fill="#F3C669" />
+                <ellipse cx="120" cy="124" rx="50" ry="38" fill="#E5A93B" />
+                <!-- Charcoal Grilled Skewers / Tikka -->
+                <rect x="76" y="96" width="88" height="16" rx="8" transform="rotate(-14 120 104)" fill="#B84A1E" />
+                <rect x="82" y="116" width="84" height="16" rx="8" transform="rotate(10 120 124)" fill="#9E3B14" />
+                <!-- Garnish: Olives, Mint Leaves & Lemon -->
+                <circle cx="92" cy="84" r="9" fill="#3E5640" />
+                <circle cx="92" cy="84" r="3" fill="#C05621" />
+                <circle cx="152" cy="92" r="8" fill="#2C3E2D" />
+                <circle cx="152" cy="92" r="2.5" fill="#D49A3A" />
+                <!-- Mint Leaves -->
+                <path d="M120 72 Q132 62 140 74 Q128 82 120 72 Z" fill="#4C7C44" />
+                <path d="M118 72 Q106 62 98 74 Q110 82 118 72 Z" fill="#5D9453" />
+                <!-- Mint Raita Bowl -->
+                <circle cx="154" cy="148" r="22" fill="#FFFFFF" stroke="#D49A3A" stroke-width="2" />
+                <circle cx="154" cy="148" r="17" fill="#DDF0D8" />
+                <!-- Spice Sprinkle -->
+                <circle cx="105" cy="142" r="2" fill="#C05621" />
+                <circle cx="118" cy="148" r="2" fill="#C05621" />
+                <circle cx="128" cy="138" r="2" fill="#2C3E2D" />
+              </svg>
+            </div>
+
+            <div class="text-center space-y-2 pt-2">
+              <h3 class="font-serif text-xl sm:text-2xl font-bold text-white">Olive &amp; Herb Royal Platter</h3>
+              <p class="text-xs sm:text-sm text-cream/75">Charcoal Malai Boti, Seekh Kabab, Saffron Pulao, Olive Hummus &amp; Garlic Naan</p>
+              <div class="pt-3 flex items-center justify-between gap-4 border-t border-white/10">
+                <div class="text-left">
+                  <span class="text-xs text-cream/60 block">Special Price</span>
+                  <span class="text-xl font-bold text-saffron">Rs. 2,850</span>
+                </div>
+                <button onclick="addToCartById('deal-1')" class="bg-spice hover:bg-spice-dark text-white font-semibold px-5 py-2.5 rounded-xl text-sm shadow transition-all active:scale-95">
+                  + Add Platter
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Featured Signature Deals / Today's Specials -->
+  <section id="deals" class="py-14 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-spice">Limited Time Specials</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-olive mt-1">Today's Signature Deals</h2>
+      </div>
+      <p class="text-sm text-olive/70 max-w-md">Curated feast platters designed for families and gatherings—available for dine-in and instant WhatsApp delivery.</p>
+    </div>
+
+    <div id="dealsGrid" class="grid md:grid-cols-3 gap-6 sm:gap-8">
+      <!-- Deals populated via JS -->
+    </div>
+  </section>
+
+  <!-- 4. Interactive Digital Menu with Category Filter & Search -->
+  <section id="menu" class="py-14 sm:py-20 bg-cream-dark/60 border-y border-olive/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs font-bold uppercase tracking-widest text-spice">Explore Our Kitchen</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-olive mt-1">Interactive Digital Menu</h2>
+        <p class="text-sm sm:text-base text-olive/75 mt-2">Tap <strong>+ Add</strong> on your favorite dishes to build your order and send it straight to our WhatsApp counter.</p>
+      </div>
+
+      <!-- Search & Filter Controls -->
+      <div class="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-olive/10 mb-8 space-y-4">
+        <div class="flex flex-col md:flex-row gap-4 justify-between items-stretch md:items-center">
+          <!-- Search Input -->
+          <div class="relative flex-1 max-w-md">
+            <svg class="w-5 h-5 text-olive/40 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+            </svg>
+            <input
+              type="text"
+              id="menuSearchInput"
+              oninput="renderMenu()"
+              placeholder="Search karahi, biryani, steak, tikka..."
+              class="w-full pl-11 pr-4 py-2.5 rounded-xl bg-cream border border-olive/15 text-sm focus:outline-none focus:border-olive focus:ring-2 focus:ring-olive/10"
+            />
+          </div>
+
+          <!-- Spice / Diet Quick Filter -->
+          <div class="flex items-center gap-2 text-xs font-semibold">
+            <span class="text-olive/60">Quick Tag:</span>
+            <button onclick="setTagFilter('all')" id="tag-all" class="tag-btn px-3 py-1.5 rounded-lg bg-olive text-white transition">All</button>
+            <button onclick="setTagFilter('Chef Special')" id="tag-Chef Special" class="tag-btn px-3 py-1.5 rounded-lg bg-cream text-olive hover:bg-olive/10 transition">★ Chef Special</button>
+            <button onclick="setTagFilter('Spicy')" id="tag-Spicy" class="tag-btn px-3 py-1.5 rounded-lg bg-cream text-olive hover:bg-olive/10 transition">🌶 Spicy</button>
+          </div>
+        </div>
+
+        <!-- Category Tabs -->
+        <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-1 pb-1">
+          <!-- Category buttons rendered via JS -->
+        </div>
+      </div>
+
+      <!-- Menu Items Grid -->
+      <div id="menuGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+        <!-- Menu cards rendered via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Online Table Reservation Section -->
+  <section id="reserve" class="py-14 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="bg-olive rounded-3xl overflow-hidden shadow-xl grid lg:grid-cols-12">
+      <!-- Left Info Panel -->
+      <div class="lg:col-span-5 p-8 sm:p-10 lg:p-12 text-cream flex flex-col justify-between bg-olive-dark">
+        <div class="space-y-4">
+          <span class="inline-block px-3 py-1 rounded-full bg-saffron/20 text-saffron text-xs font-bold uppercase tracking-wider">Dine-In Experience</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white leading-tight">Reserve Your Table at Olive n Spice</h2>
+          <p class="text-sm sm:text-base text-cream/80 leading-relaxed">
+            Planning a family dinner, birthday celebration, or business lunch? Book your table ahead and enjoy warm hospitality with zero waiting time.
+          </p>
+        </div>
+
+        <div class="space-y-4 pt-8 mt-8 border-t border-white/10 text-sm">
+          <div class="flex items-start gap-3">
+            <span class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center text-saffron shrink-0">🕒</span>
+            <div>
+              <p class="font-semibold text-white">Lunch &amp; Dinner Hours</p>
+              <p class="text-cream/70">Mon – Sun: 12:30 PM – 12:00 AM (Late Night Fri–Sat till 1:00 AM)</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <span class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center text-saffron shrink-0">🎉</span>
+            <div>
+              <p class="font-semibold text-white">Private Family &amp; Corporate Hall</p>
+              <p class="text-cream/70">Available for groups of 15 to 60 guests with custom buffet menus.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Booking Form -->
+      <div class="lg:col-span-7 p-8 sm:p-10 lg:p-12 bg-white">
+        <form id="reservationForm" onsubmit="handleReservation(event)" class="space-y-5">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-olive/70 mb-1.5">Full Name *</label>
+              <input type="text" id="resName" required placeholder="e.g. Ahmed Raza" class="w-full px-4 py-3 rounded-xl bg-cream border border-olive/15 text-sm focus:outline-none focus:border-olive" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-olive/70 mb-1.5">Phone / WhatsApp *</label>
+              <input type="tel" id="resPhone" required placeholder="e.g. 0300-1234567" class="w-full px-4 py-3 rounded-xl bg-cream border border-olive/15 text-sm focus:outline-none focus:border-olive" />
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-olive/70 mb-1.5">Date *</label>
+              <input type="date" id="resDate" required class="w-full px-4 py-3 rounded-xl bg-cream border border-olive/15 text-sm focus:outline-none focus:border-olive" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-olive/70 mb-1.5">Time *</label>
+              <select id="resTime" class="w-full px-4 py-3 rounded-xl bg-cream border border-olive/15 text-sm focus:outline-none focus:border-olive">
+                <option value="01:30 PM">01:30 PM (Lunch)</option>
+                <option value="03:00 PM">03:00 PM (Afternoon)</option>
+                <option value="07:30 PM">07:30 PM (Early Dinner)</option>
+                <option value="08:30 PM" selected>08:30 PM (Prime Dinner)</option>
+                <option value="09:30 PM">09:30 PM (Dinner)</option>
+                <option value="10:30 PM">10:30 PM (Late Dinner)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-olive/70 mb-1.5">Guests *</label>
+              <select id="resGuests" class="w-full px-4 py-3 rounded-xl bg-cream border border-olive/15 text-sm focus:outline-none focus:border-olive">
+                <option value="2 Guests">2 Guests</option>
+                <option value="4 Guests" selected>4 Guests</option>
+                <option value="6 Guests">6 Guests</option>
+                <option value="8 Guests">8 Guests</option>
+                <option value="10+ Family/Group">10+ Family / Group</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-olive/70 mb-1.5">Special Request (Optional)</label>
+            <input type="text" id="resNotes" placeholder="e.g. Window table, baby chair, birthday setup..." class="w-full px-4 py-3 rounded-xl bg-cream border border-olive/15 text-sm focus:outline-none focus:border-olive" />
+          </div>
+
+          <button type="submit" class="w-full bg-spice hover:bg-spice-dark text-white font-bold py-3.5 px-6 rounded-xl shadow-md hover:shadow-lg transition-all text-sm sm:text-base">
+            Confirm Table Reservation
+          </button>
+        </form>
+
+        <!-- Instant Reservation Confirmation Box -->
+        <div id="reservationSuccess" class="hidden mt-5 p-5 rounded-2xl bg-olive-muted border border-olive/20 text-olive animate-fade-up">
+          <div class="flex items-start gap-3">
+            <div class="w-9 h-9 rounded-full bg-olive text-white flex items-center justify-center shrink-0 font-bold">✓</div>
+            <div class="space-y-1 flex-1">
+              <h4 class="font-serif text-lg font-bold">Reservation Request Received!</h4>
+              <p id="resSummaryText" class="text-sm text-olive/80"></p>
+              <div class="pt-2 flex flex-wrap gap-2">
+                <button onclick="sendReservationWhatsApp()" class="inline-flex items-center gap-1.5 bg-[#25D366] hover:bg-[#1ebe5d] text-white text-xs font-bold px-3.5 py-2 rounded-lg shadow-sm">
+                  <span>Send Booking on WhatsApp</span>
+                </button>
+                <button onclick="resetReservationForm()" class="text-xs font-semibold text-olive underline px-2 py-2">Book Another</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Location, Hours & Footer -->
+  <footer id="location" class="bg-olive-dark text-cream/85 pt-14 pb-24 sm:pb-14 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-3 gap-10 pb-10 border-b border-white/10">
+        <!-- Brand Info -->
+        <div class="space-y-3">
+          <span class="font-serif text-2xl font-bold text-white block">Olive <span class="text-saffron italic">&amp;</span> Spice</span>
+          <p class="text-sm text-cream/70 leading-relaxed">
+            Where traditional charcoal spices meet Mediterranean olive craft. Serving fresh, hygienic, and unforgettable meals every day.
+          </p>
+          <div class="pt-2 flex items-center gap-3">
+            <a href="tel:+923001234567" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition">
+              <span>📞 Call: 0300-1234567</span>
+            </a>
+            <button onclick="quickWhatsAppChat()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-white text-xs font-bold transition">
+              <span>💬 WhatsApp Us</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Location & Hours -->
+        <div class="space-y-2.5 text-sm">
+          <h4 class="font-serif text-lg font-bold text-white">Visit Us</h4>
+          <p class="text-cream/75">📍 Main Boulevard, Food Street Block B, Lahore / Islamabad (Your City)</p>
+          <p class="text-cream/75">🕒 Daily: 12:30 PM – 12:00 AM</p>
+          <p class="text-cream/75">🚚 Free Delivery on orders above Rs. 2,000</p>
+        </div>
+
+        <!-- Styled Map Card -->
+        <div class="rounded-2xl overflow-hidden border border-white/15 bg-olive p-4 flex flex-col justify-between">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-saffron">Google Maps Integration</span>
+            <span class="text-[11px] bg-white/10 px-2 py-0.5 rounded text-cream/80">Live Directions</span>
+          </div>
+          <div class="h-24 rounded-xl bg-olive-dark/80 border border-white/10 flex items-center justify-center relative overflow-hidden">
+            <svg class="w-full h-full opacity-25" viewBox="0 0 200 80">
+              <path d="M0 20 L200 60 M40 0 L120 80 M150 0 L80 80" stroke="#D49A3A" stroke-width="2" fill="none"/>
+            </svg>
+            <div class="absolute flex items-center gap-2 bg-white text-olive px-3 py-1.5 rounded-full shadow text-xs font-bold">
+              <span class="text-spice">📍</span>
+              <span>Olive n Spice — Main Blvd</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-cream/60">
+        <p>© 2025 Olive n Spice Restaurant. All Rights Reserved.</p>
+        <p class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-saffron">
+          Demo Concept &amp; Direct WhatsApp Ordering System
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Floating Cart Bar -->
+  <div id="mobileStickyCart" class="fixed bottom-4 inset-x-4 z-30 md:hidden hidden">
+    <button onclick="toggleCart(true)" class="w-full bg-olive text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-saffron/40 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <span id="mobileCartBadge" class="bg-spice text-white text-xs font-bold w-6 h-6 rounded-full flex items-center justify-center">0</span>
+        <span class="font-semibold text-sm">View Your Order</span>
+      </div>
+      <span id="mobileCartTotal" class="font-bold text-saffron text-sm">Rs. 0</span>
+    </button>
+  </div>
+
+  <!-- Slide-Over Interactive WhatsApp Order Cart Drawer -->
+  <div id="cartDrawerOverlay" onclick="toggleCart(false)" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+  <aside id="cartDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <!-- Drawer Header -->
+    <div class="p-5 bg-olive text-white flex items-center justify-between">
+      <div>
+        <h3 class="font-serif text-xl font-bold">Your Order Cart</h3>
+        <p class="text-xs text-cream/75">Direct WhatsApp Checkout • No Extra Fees</p>
+      </div>
+      <button onclick="toggleCart(false)" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white font-bold">✕</button>
+    </div>
+
+    <!-- Cart Items List -->
+    <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-3 bg-cream/50">
+      <!-- Items rendered via JS -->
+    </div>
+
+    <!-- Checkout Form & Summary -->
+    <div class="p-5 bg-white border-t border-olive/15 space-y-3.5">
+      <!-- Order Type Toggle -->
+      <div class="grid grid-cols-2 gap-2 bg-cream p-1 rounded-xl border border-olive/10">
+        <button type="button" id="orderTypeDelivery" onclick="setOrderType('Delivery')" class="py-2 rounded-lg text-xs font-bold bg-olive text-white transition">🚚 Home Delivery</button>
+        <button type="button" id="orderTypePickup" onclick="setOrderType('Pickup')" class="py-2 rounded-lg text-xs font-bold text-olive transition">🛍 Self Pickup</button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <input type="text" id="custName" placeholder="Your Name *" class="px-3.5 py-2.5 rounded-xl bg-cream border border-olive/15 text-xs focus:outline-none focus:border-olive" />
+        <input type="tel" id="custPhone" placeholder="Phone Number *" class="px-3.5 py-2.5 rounded-xl bg-cream border border-olive/15 text-xs focus:outline-none focus:border-olive" />
+      </div>
+
+      <div id="addressFieldWrap">
+        <input type="text" id="custAddress" placeholder="Complete Delivery Address / Sector *" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-olive/15 text-xs focus:outline-none focus:border-olive" />
+      </div>
+
+      <!-- Totals -->
+      <div class="space-y-1 text-xs pt-1 border-t border-olive/10">
+        <div class="flex justify-between text-olive/70">
+          <span>Subtotal</span>
+          <span id="cartSubtotal">Rs. 0</span>
+        </div>
+        <div class="flex justify-between text-olive/70">
+          <span>Delivery Fee</span>
+          <span id="cartDeliveryFee">Rs. 150</span>
+        </div>
+        <div class="flex justify-between text-base font-bold text-olive pt-1">
+          <span>Total Payable</span>
+          <span id="cartGrandTotal" class="text-spice">Rs. 0</span>
+        </div>
+      </div>
+
+      <button onclick="previewWhatsAppOrder()" class="w-full bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold py-3.5 px-5 rounded-xl shadow-lg flex items-center justify-center gap-2 text-sm transition-all active:scale-98">
+        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+        <span>Send Order via WhatsApp</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- WhatsApp Message Preview Modal (Great for showing the client how it works!) -->
+  <div id="waPreviewModal" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl animate-fade-up">
+      <div class="bg-[#075E54] text-white p-5 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-white/15 flex items-center justify-center font-bold text-saffron">OS</div>
+          <div>
+            <h4 class="font-bold text-sm">Olive n Spice — Order Desk</h4>
+            <p class="text-[11px] text-white/80">Ready-to-Send WhatsApp Message Preview</p>
+          </div>
+        </div>
+        <button onclick="closeWaModal()" class="text-white/80 hover:text-white font-bold">✕</button>
+      </div>
+
+      <div class="p-5 bg-[#ECE5DD] space-y-3">
+        <div class="bg-[#DCF8C6] text-gray-800 p-4 rounded-2xl rounded-tr-none shadow-sm text-xs whitespace-pre-line font-sans leading-relaxed" id="waFormattedText"></div>
+        <p class="text-[11px] text-gray-600 text-center">
+          Note: Customer taps below to send this exact formatted order to your restaurant's WhatsApp number.
+        </p>
+      </div>
+
+      <div class="p-4 bg-white flex gap-3">
+        <button onclick="closeWaModal()" class="flex-1 py-2.5 rounded-xl border border-olive/20 text-olive text-xs font-bold hover:bg-cream">Edit Order</button>
+        <a id="waRealLink" href="#" target="_blank" rel="noopener" class="flex-1 py-2.5 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-white text-xs font-bold text-center shadow">
+          Open WhatsApp App ↗
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastBox" class="fixed top-20 right-4 z-50 bg-olive text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-xl border border-saffron/40 hidden animate-fade-up"></div>
+
+  <script>
+    // Restaurant WhatsApp Number (Replace with Olive n Spice's actual number)
+    const RESTAURANT_WA_NUMBER = "923001234567";
+
+    // Menu & Deals Data
+    const MENU_ITEMS = [
+      // Featured Deals
+      {
+        id: "deal-1",
+        name: "Olive & Herb Royal Platter",
+        category: "Deals",
+        price: 2850,
+        tag: "Chef Special",
+        spice: "Medium",
+        isDeal: true,
+        badge: "Serves 3-4",
+        desc: "Malai Boti, Reshmi Seekh Kabab, Saffron Pulao, Olive Hummus, Mint Raita & 3 Garlic Naans."
+      },
+      {
+        id: "deal-2",
+        name: "Family Karahi & Grill Feast",
+        category: "Deals",
+        price: 3450,
+        tag: "Spicy",
+        spice: "Spicy",
+        isDeal: true,
+        badge: "Best Value",
+        desc: "Full Mutton Makhni Karahi, 6 Charcoal Chicken Wings, 4 Roghni Naans & 1.5L Drink."
+      },
+      {
+        id: "deal-3",
+        name: "Mediterranean Spice Duo",
+        category: "Deals",
+        price: 1950,
+        tag: "Chef Special",
+        spice: "Mild",
+        isDeal: true,
+        badge: "For 2",
+        desc: "2 Herb-Crusted Grilled Chicken Steaks, Sautéed Veggies, Mashed Potatoes & Pepper Sauce."
+      },
+
+      // Starters
+      {
+        id: "st-1",
+        name: "Stuffed Olives & Cheese Croquettes",
+        category: "Starters",
+        price: 780,
+        tag: "Chef Special",
+        spice: "Mild",
+        desc: "Crispy golden panko bites filled with green olives, mozzarella, and roasted garlic aioli."
+      },
+      {
+        id: "st-2",
+        name: "Peri-Peri Charcoal Wings (8 Pcs)",
+        category: "Starters",
+        price: 850,
+        tag: "Spicy",
+        spice: "Spicy",
+        desc: "Flame-grilled wings glazed in our house smoked chili and olive oil reduction."
+      },
+      {
+        id: "st-3",
+        name: "Classic Hummus & Warm Pita",
+        category: "Starters",
+        price: 650,
+        tag: "Mild",
+        spice: "Mild",
+        desc: "Creamy chickpea & tahini blend topped with extra-virgin olive oil, paprika & kalamata olives."
+      },
+
+      // BBQ & Grill
+      {
+        id: "bbq-1",
+        name: "Olive & Rosemary Malai Boti",
+        category: "BBQ & Grill",
+        price: 1250,
+        tag: "Chef Special",
+        spice: "Mild",
+        desc: "Melt-in-mouth boneless chicken marinated in cream, fresh rosemary, olive oil & white pepper."
+      },
+      {
+        id: "bbq-2",
+        name: "Smoked Beef Seekh Kabab (4 Pcs)",
+        category: "BBQ & Grill",
+        price: 1180,
+        tag: "Spicy",
+        spice: "Spicy",
+        desc: "Hand-minced prime beef infused with roasted cumin, fresh coriander, and green chilies."
+      },
+      {
+        id: "bbq-3",
+        name: "Moroccan Grilled Chicken Steak",
+        category: "BBQ & Grill",
+        price: 1490,
+        tag: "Chef Special",
+        spice: "Medium",
+        desc: "Chargrilled chicken breast served with saffron herb rice, grilled vegetables & mushroom sauce."
+      },
+
+      // Karahi & Handi
+      {
+        id: "kh-1",
+        name: "Olive n Spice Special Chicken Handi",
+        category: "Karahi & Handi",
+        price: 1650,
+        tag: "Chef Special",
+        spice: "Medium",
+        desc: "Boneless chicken simmered in a velvety tomato, yogurt, and roasted spice gravy."
+      },
+      {
+        id: "kh-2",
+        name: "Lahori Butt Mutton Karahi (Half)",
+        category: "Karahi & Handi",
+        price: 2150,
+        tag: "Spicy",
+        spice: "Spicy",
+        desc: "Wok-seared tender mutton cooked with fresh tomatoes, ginger juliennes, black pepper & desi ghee."
+      },
+      {
+        id: "kh-3",
+        name: "Paneer Reshmi Masala",
+        category: "Karahi & Handi",
+        price: 1290,
+        tag: "Mild",
+        spice: "Mild",
+        desc: "Soft cottage cheese cubes folded into a rich cashew, cream, and aromatic cardamom gravy."
+      },
+
+      // Biryani & Rice
+      {
+        id: "br-1",
+        name: "Zafrani Dum Pukht Mutton Biryani",
+        category: "Biryani & Rice",
+        price: 1350,
+        tag: "Chef Special",
+        spice: "Medium",
+        desc: "Long-grain aged basmati layered with saffron-infused mutton, caramelized onions & mint."
+      },
+      {
+        id: "br-2",
+        name: "Smoky Chicken Tikka Biryani",
+        category: "Biryani & Rice",
+        price: 980,
+        tag: "Spicy",
+        spice: "Spicy",
+        desc: "Spiced basmati rice crowned with a full charcoal-roasted chicken tikka piece and raita."
+      },
+
+      // Beverages & Desserts
+      {
+        id: "bv-1",
+        name: "Mint & Olive Blossom Cooler",
+        category: "Beverages & Desserts",
+        price: 390,
+        tag: "Chef Special",
+        spice: "Fresh",
+        desc: "Refreshing crushed garden mint, lime zest, sparkling soda, and a hint of honey."
+      },
+      {
+        id: "bv-2",
+        name: "Saffron Pistachio Rasmalai",
+        category: "Beverages & Desserts",
+        price: 520,
+        tag: "Chef Special",
+        spice: "Sweet",
+        desc: "Chilled cottage cheese dumplings soaked in saffron-cardamom milk and roasted pistachios."
+      }
+    ];
+
+    const CATEGORIES = ["All", "Starters", "BBQ & Grill", "Karahi & Handi", "Biryani & Rice", "Beverages & Desserts"];
+
+    // State
+    let selectedCategory = "All";
+    let selectedTag = "all";
+    let orderType = "Delivery";
+    let cart = [
+      { id: "deal-1", qty: 1 } // Pre-loaded 1 item so demo looks active right away
+    ];
+    let lastReservationSummary = "";
+
+    // Initialize Page
+    document.addEventListener("DOMContentLoaded", () => {
+      // Set default reservation date to today
+      const dateInput = document.getElementById("resDate");
+      if (dateInput) {
+        dateInput.valueAsDate = new Date();
+      }
+      renderDeals();
+      renderCategoryTabs();
+      renderMenu();
+      updateCartUI();
+    });
+
+    // Format Currency in PKR
+    function formatPKR(amount) {
+      return "Rs. " + amount.toLocaleString("en-PK");
+    }
+
+    // Show subtle toast notification
+    function showToast(message) {
+      const toast = document.getElementById("toastBox");
+      toast.textContent = message;
+      toast.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add("hidden");
+      }, 2400);
+    }
+
+    // Render Today's Signature Deals
+    function renderDeals() {
+      const container = document.getElementById("dealsGrid");
+      const deals = MENU_ITEMS.filter(item => item.isDeal);
+      container.innerHTML = deals.map(deal => `
+        <div class="bg-white rounded-3xl border border-olive/10 shadow-sm hover:shadow-xl transition-all p-6 flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full bg-saffron-light text-olive-dark text-xs font-bold">${deal.badge}</span>
+              <span class="text-xs font-semibold text-spice">${deal.tag}</span>
+            </div>
+            <h3 class="font-serif text-xl sm:text-2xl font-bold text-olive group-hover:text-spice transition-colors">${deal.name}</h3>
+            <p class="text-sm text-olive/70 mt-2 leading-relaxed">${deal.desc}</p>
+          </div>
+          <div class="pt-5 mt-6 border-t border-olive/10 flex items-center justify-between">
+            <div>
+              <span class="text-[11px] uppercase tracking-wider text-olive/50 block">Deal Price</span>
+              <span class="text-xl font-bold text-olive">${formatPKR(deal.price)}</span>
+            </div>
+            <button onclick="addToCartById('${deal.id}')" class="bg-olive hover:bg-spice text-white font-semibold px-4 py-2.5 rounded-xl text-sm transition-colors shadow-sm active:scale-95">
+              + Add to Order
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // Render Category Tabs
+    function renderCategoryTabs() {
+      const tabsEl = document.getElementById("categoryTabs");
+      tabsEl.innerHTML = CATEGORIES.map(cat => {
+        const active = cat === selectedCategory;
+        return `
+          <button
+            onclick="selectCategory('${cat}')"
+            class="whitespace-nowrap px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
+              active
+                ? "bg-olive text-white shadow-sm"
+                : "bg-cream text-olive/75 hover:bg-olive/10"
+            }"
+          >
+            ${cat}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function selectCategory(cat) {
+      selectedCategory = cat;
+      renderCategoryTabs();
+      renderMenu();
+    }
+
+    function setTagFilter(tag) {
+      selectedTag = tag;
+      document.querySelectorAll(".tag-btn").forEach(btn => {
+        btn.classList.remove("bg-olive", "text-white");
+        btn.classList.add("bg-cream", "text-olive");
+      });
+      const activeBtn = document.getElementById("tag-" + tag);
+      if (activeBtn) {
+        activeBtn.classList.remove("bg-cream", "text-olive");
+        activeBtn.classList.add("bg-olive", "text-white");
+      }
+      renderMenu();
+    }
+
+    // Render Digital Menu Grid
+    function renderMenu() {
+      const grid = document.getElementById("menuGrid");
+      const query = (document.getElementById("menuSearchInput").value || "").toLowerCase().trim();
+
+      const filtered = MENU_ITEMS.filter(item => {
+        if (item.isDeal) return false;
+        const matchCat = selectedCategory === "All" || item.category === selectedCategory;
+        const matchTag = selectedTag === "all" || item.tag === selectedTag;
+        const matchQuery =
+          !query ||
+          item.name.toLowerCase().includes(query) ||
+          item.desc.toLowerCase().includes(query) ||
+          item.category.toLowerCase().includes(query);
+        return matchCat && matchTag && matchQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-12 bg-white rounded-2xl border border-olive/10">
+            <p class="font-serif text-xl font-bold text-olive">No matching dishes found</p>
+            <p class="text-sm text-olive/60 mt-1">Try clearing your search or selecting "All" categories.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const inCart = cart.find(c => c.id === item.id);
+        const spiceBadgeColor =
+          item.spice === "Spicy"
+            ? "bg-spice-light text-spice"
+            : item.spice === "Medium"
+            ? "bg-saffron-light text-olive-dark"
+            : "bg-olive-muted text-olive";
+
+        return `
+          <div class="bg-white rounded-2xl p-5 border border-olive/10 shadow-xs hover:shadow-md transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-olive/50">${item.category}</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${spiceBadgeColor}">
+                  ${item.spice === "Spicy" ? "🌶 " : ""}${item.spice}
+                </span>
+              </div>
+              <h3 class="font-serif text-lg font-bold text-olive leading-snug">${item.name}</h3>
+              <p class="text-xs sm:text-sm text-olive/70 mt-1.5 leading-relaxed">${item.desc}</p>
+            </div>
+
+            <div class="pt-4 mt-4 border-t border-olive/10 flex items-center justify-between">
+              <span class="font-bold text-base sm:text-lg text-olive">${formatPKR(item.price)}</span>
+              ${
+                inCart
+                  ? `
+                    <div class="inline-flex items-center gap-2 bg-olive text-white rounded-xl px-2 py-1">
+                      <button onclick="changeQty('${item.id}', -1)" class="w-7 h-7 rounded-lg bg-white/15 hover:bg-white/25 font-bold">−</button>
+                      <span class="text-sm font-bold px-1.5">${inCart.qty}</span>
+                      <button onclick="changeQty('${item.id}', 1)" class="w-7 h-7 rounded-lg bg-saffron text-olive-dark font-bold">+</button>
+                    </div>
+                  `
+                  : `
+                    <button onclick="addToCartById('${item.id}')" class="px-4 py-2 rounded-xl bg-cream hover:bg-olive text-olive hover:text-white border border-olive/20 text-xs sm:text-sm font-bold transition-colors">
+                      + Add
+                    </button>
+                  `
+              }
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // Cart Operations
+    function addToCartById(id) {
+      const existing = cart.find(c => c.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id, qty: 1 });
+      }
+      const item = MENU_ITEMS.find(i => i.id === id);
+      showToast(`Added "${item.name}" to your order`);
+      updateCartUI();
+      renderMenu();
+    }
+
+    function changeQty(id, delta) {
+      const idx = cart.findIndex(c => c.id === id);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+      updateCartUI();
+      renderMenu();
+    }
+
+    function setOrderType(type) {
+      orderType = type;
+      const delBtn = document.getElementById("orderTypeDelivery");
+      const pickBtn = document.getElementById("orderTypePickup");
+      const addrWrap = document.getElementById("addressFieldWrap");
+
+      if (type === "Delivery") {
+        delBtn.className = "py-2 rounded-lg text-xs font-bold bg-olive text-white transition";
+        pickBtn.className = "py-2 rounded-lg text-xs font-bold text-olive transition";
+        addrWrap.classList.remove("hidden");
+      } else {
+        pickBtn.className = "py-2 rounded-lg text-xs font-bold bg-olive text-white transition";
+        delBtn.className = "py-2 rounded-lg text-xs font-bold text-olive transition";
+        addrWrap.classList.add("hidden");
+      }
+      updateCartUI();
+    }
+
+    function calculateTotals() {
+      let subtotal = 0;
+      let count = 0;
+      cart.forEach(entry => {
+        const item = MENU_ITEMS.find(i => i.id === entry.id);
+        if (item) {
+          subtotal += item.price * entry.qty;
+          count += entry.qty;
+        }
+      });
+      const deliveryFee = orderType === "Pickup" || subtotal === 0 || subtotal >= 2000 ? 0 : 150;
+      const grandTotal = subtotal + deliveryFee;
+      return { subtotal, deliveryFee, grandTotal, count };
+    }
+
+    function updateCartUI() {
+      const { subtotal, deliveryFee, grandTotal, count } = calculateTotals();
+
+      document.getElementById("navCartCount").textContent = count;
+      document.getElementById("cartSubtotal").textContent = formatPKR(subtotal);
+      document.getElementById("cartDeliveryFee").textContent =
+        deliveryFee === 0 ? (subtotal >= 2000 && orderType === "Delivery" ? "FREE" : "Rs. 0") : formatPKR(deliveryFee);
+      document.getElementById("cartGrandTotal").textContent = formatPKR(grandTotal);
+
+      // Mobile sticky bar
+      const mobileBar = document.getElementById("mobileStickyCart");
+      if (count > 0) {
+        mobileBar.classList.remove("hidden");
+        document.getElementById("mobileCartBadge").textContent = count;
+        document.getElementById("mobileCartTotal").textContent = formatPKR(grandTotal);
+      } else {
+        mobileBar.classList.add("hidden");
+      }
+
+      // Render Cart Drawer Items
+      const listEl = document.getElementById("cartItemsContainer");
+      if (cart.length === 0) {
+        listEl.innerHTML = `
+          <div class="text-center py-12 space-y-2">
+            <p class="font-serif text-lg font-bold text-olive">Your cart is empty</p>
+            <p class="text-xs text-olive/60">Select delicious dishes from the menu to place a direct WhatsApp order.</p>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = cart.map(entry => {
+        const item = MENU_ITEMS.find(i => i.id === entry.id);
+        return `
+          <div class="bg-white p-3.5 rounded-2xl border border-olive/10 flex items-center justify-between gap-3">
+            <div class="min-w-0 flex-1">
+              <h4 class="font-bold text-sm text-olive truncate">${item.name}</h4>
+              <p class="text-xs text-olive/60">${formatPKR(item.price)} × ${entry.qty}</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="changeQty('${item.id}', -1)" class="w-7 h-7 rounded-lg bg-cream hover:bg-olive/10 text-olive font-bold text-sm">−</button>
+              <span class="text-xs font-bold w-4 text-center">${entry.qty}</span>
+              <button onclick="changeQty('${item.id}', 1)" class="w-7 h-7 rounded-lg bg-olive text-white font-bold text-sm">+</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function toggleCart(open) {
+      const overlay = document.getElementById("cartDrawerOverlay");
+      const drawer = document.getElementById("cartDrawer");
+      if (open) {
+        overlay.classList.remove("hidden");
+        drawer.classList.remove("translate-x-full");
+      } else {
+        overlay.classList.add("hidden");
+        drawer.classList.add("translate-x-full");
+      }
+    }
+
+    // Build & Preview WhatsApp Order Message
+    function previewWhatsAppOrder() {
+      if (cart.length === 0) {
+        showToast("Please add at least one item to your order.");
+        return;
+      }
+
+      const name = document.getElementById("custName").value.trim() || "Valued Guest";
+      const phone = document.getElementById("custPhone").value.trim() || "Not provided";
+      const address = document.getElementById("custAddress").value.trim() || "Main Boulevard Area";
+      const { subtotal, deliveryFee, grandTotal } = calculateTotals();
+
+      const itemLines = cart.map((entry, idx) => {
+        const item = MENU_ITEMS.find(i => i.id === entry.id);
+        return `${idx + 1}. ${item.name} x${entry.qty} — ${formatPKR(item.price * entry.qty)}`;
+      }).join("\n");
+
+      const message =
+`*NEW ORDER — OLIVE N SPICE* 🍽️
+----------------------------
+*Order Type:* ${orderType}
+*Customer:* ${name}
+*Phone:* ${phone}
+${orderType === "Delivery" ? `*Address:* ${address}\n` : ""}
+*Order Items:*
+${itemLines}
+
+*Subtotal:* ${formatPKR(subtotal)}
+*Delivery:* ${deliveryFee === 0 ? "FREE" : formatPKR(deliveryFee)}
+*Total Payable:* ${formatPKR(grandTotal)}
+----------------------------
+Please confirm my order. Thank you!`;
+
+      document.getElementById("waFormattedText").textContent = message;
+      document.getElementById("waRealLink").href = `https://wa.me/${RESTAURANT_WA_NUMBER}?text=${encodeURIComponent(message)}`;
+      toggleCart(false);
+      document.getElementById("waPreviewModal").classList.remove("hidden");
+    }
+
+    function closeWaModal() {
+      document.getElementById("waPreviewModal").classList.add("hidden");
+    }
+
+    // Table Reservation Handler
+    function handleReservation(e) {
+      e.preventDefault();
+      const name = document.getElementById("resName").value.trim();
+      const phone = document.getElementById("resPhone").value.trim();
+      const date = document.getElementById("resDate").value;
+      const time = document.getElementById("resTime").value;
+      const guests = document.getElementById("resGuests").value;
+      const notes = document.getElementById("resNotes").value.trim();
+
+      lastReservationSummary =
+`*TABLE RESERVATION — OLIVE N SPICE* 🪑
+Name: ${name}
+Phone: ${phone}
+Date: ${date}
+Time: ${time}
+Guests: ${guests}${notes ? `\nNote: ${notes}` : ""}`;
+
+      document.getElementById("resSummaryText").textContent =
+        `Thank you, ${name}! Your table for ${guests} on ${date} at ${time} is queued for instant confirmation.`;
+      document.getElementById("reservationForm").classList.add("hidden");
+      document.getElementById("reservationSuccess").classList.remove("hidden");
+      showToast("Table reservation submitted!");
+    }
+
+    function sendReservationWhatsApp() {
+      const url = `https://wa.me/${RESTAURANT_WA_NUMBER}?text=${encodeURIComponent(lastReservationSummary)}`;
+      window.open(url, "_blank", "noopener");
+    }
+
+    function resetReservationForm() {
+      document.getElementById("reservationForm").reset();
+      document.getElementById("resDate").valueAsDate = new Date();
+      document.getElementById("reservationForm").classList.remove("hidden");
+      document.getElementById("reservationSuccess").classList.add("hidden");
+    }
+
+    function quickWhatsAppChat() {
+      const msg = "Assalam-o-Alaikum Olive n Spice! I would like to inquire about your menu and table availability.";
+      window.open(`https://wa.me/${RESTAURANT_WA_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+    }
+  </script>
+</body>
+</html>
